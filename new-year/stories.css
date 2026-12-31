@@ -200,3 +200,7 @@ nav{gap:clamp(16px,2.1vw,38px);margin-right:2vw}
 @media(min-width:1050px){
  .personal .frames[data-count="8"]{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+.keepsake[hidden]{display:none}
+.remaining{position:absolute;inset:0;background:#0617319c;color:#fff;font:600 clamp(14px,1.45vw,25px)/1 var(--serif);display:grid;place-items:center}
+body[data-page="lida"] .frame.memory .snapshot img{aspect-ratio:4/5;object-position:50% 50%}
+body[data-page="lida"] .frame.memory:last-child .snapshot img{object-fit:contain;background:#102442}
