@@ -19,7 +19,7 @@ async function loadFamily(){
   if(!/^[a-f0-9]{64}$/.test(keyParam))throw Error();
   const raw=Uint8Array.from(keyParam.match(/../g),part=>parseInt(part,16));
   const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-  const response=await fetch('winter.bin');
+  const response=await fetch('winter.bin?v=3');
   if(!response.ok)throw Error();
   const pack=new Uint8Array(await response.arrayBuffer());
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:pack.slice(0,12)},key,pack.subarray(12));
