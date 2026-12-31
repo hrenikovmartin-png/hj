@@ -19,7 +19,7 @@ async function loadFamily(){
   if(!/^[a-f0-9]{64}$/.test(keyParam))throw Error();
   const raw=Uint8Array.from(keyParam.match(/../g),part=>parseInt(part,16));
   const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-  const response=await fetch('winter.bin?v=5');
+  const response=await fetch('winter.bin?v=6');
   if(!response.ok)throw Error();
   const pack=new Uint8Array(await response.arrayBuffer());
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:pack.slice(0,12)},key,pack.subarray(12));
@@ -239,7 +239,7 @@ document.addEventListener('click', event => {
   if(group){
     const container=group.closest('.album'), section=group.dataset.group;
     container.querySelectorAll('[data-group]').forEach(button=>button.setAttribute('aria-pressed',String(button===group)));
-    container.querySelectorAll('[data-chapter]').forEach(frame=>frame.hidden=frame.dataset.chapter!==section);
+    container.querySelectorAll('[data-chapter]').forEach(frame=>frame.hidden=section!=='all' && frame.dataset.chapter!==section);
     const intro=container.querySelector('.album-intro');
     intro.textContent=section==='0'?intro.dataset.photo:intro.dataset.intro;
     if(!motion.matches)container.querySelector('.frames').animate([{opacity:0},{opacity:1}],{duration:280});
