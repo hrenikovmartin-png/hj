@@ -52,12 +52,11 @@ h1{text-shadow:0 3px 20px #0618324d}
 .ornament:before{content:'';height:1px;width:1.6em;background:linear-gradient(90deg,transparent,#ffda93bd)}
 .star{width:.33em;height:.43em;filter:drop-shadow(0 0 6px #ffbd51a1)}
 .ornament .star:first-child{width:.16em}
-.gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:2.1vw;width:min(84%,1650px);margin:clamp(44px,3.6vw,68px) auto 0}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3vw;width:min(78%,1400px);margin:clamp(44px,3.6vw,68px) auto 0}
 .gallery a{--turn:-4deg;display:block;position:relative}
 .gallery a:nth-child(2){--turn:2.5deg;top:3px}
 .gallery a:nth-child(3){--turn:-1.6deg}
 .gallery a:nth-child(4){--turn:3.5deg;top:4px}
-.gallery a:nth-child(5){--turn:-3deg}
 .print,.paper{color:#152742;background:#fff7e6 url(assets/grain.svg);box-shadow:0 12px 28px #0006,0 1px 3px #0005,inset 0 0 24px #b2834926}
 .print{padding:5%;border-radius:4px;display:block;transform:rotate(var(--turn));position:relative}
 .print img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:1px}
@@ -143,7 +142,6 @@ body:not([data-page=index]) .scene{height:100%;position:fixed;background-size:co
   :is(.collection,.album) h2{font-size:clamp(25px,6.65vw,38px);gap:.43em}
   .ornament:before{width:1em}
   .gallery{width:86%;max-width:555px;grid-template-columns:repeat(2,1fr);gap:38px 6vw;margin-top:39px}
-  .gallery a:last-child{grid-column:span 2;width:calc(50% - 3vw);justify-self:center}
   .name{font-size:clamp(30px,7vw,46px)}
   .wish-button{margin-top:30px}
   .personal{display:flex;flex-direction:column;width:86%;margin:24px auto 0}
