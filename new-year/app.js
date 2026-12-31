@@ -19,14 +19,14 @@ async function loadFamily(){
   if(!/^[a-f0-9]{64}$/.test(keyParam))throw Error();
   const raw=Uint8Array.from(keyParam.match(/../g),part=>parseInt(part,16));
   const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-  const response=await fetch('winter.bin?v=6');
+  const response=await fetch('winter.bin?v=7');
   if(!response.ok)throw Error();
   const pack=new Uint8Array(await response.arrayBuffer());
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:pack.slice(0,12)},key,pack.subarray(12));
   const offset=new DataView(plain).getUint32(0)+4;
   const {pages,files}=JSON.parse(new TextDecoder().decode(new Uint8Array(plain,4,offset-4)));
   for(const [path,start,size] of files){
-   const image=URL.createObjectURL(new Blob([new Uint8Array(plain,offset+start,size)],{type:'image/jpeg'}));
+   const image=URL.createObjectURL(new Blob([new Uint8Array(plain,offset+start,size)],{type:path.endsWith('.png')?'image/png':'image/jpeg'}));
    for(const name in pages)pages[name]=pages[name].replaceAll(path,image);
   }
   familyPages=pages;
@@ -224,14 +224,16 @@ resize();
 
 // Use the same images in the album and enlarged view. Respect the original aspect ratio.
 let photoNumber = 0;
+let pictures = [];
 function showPhoto(index) {
-  const pictures = document.querySelectorAll('.frame:not([hidden]) .snapshot img');
+  if(!pictures.length)return;
   const viewer = $('#viewer');
   photoNumber = (index + pictures.length) % pictures.length;
   const image = pictures[photoNumber];
   const big=image.cloneNode(); big.loading='eager'; viewer.querySelector('.photo').replaceChildren(big);
   viewer.querySelector('.caption').textContent = image.alt;
   viewer.querySelector('.number').textContent = (photoNumber+1)+' / '+pictures.length;
+  viewer.querySelectorAll('.back,.forward,.number').forEach(el=>el.hidden=pictures.length===1);
   if (!viewer.open) viewer.showModal();
 }
 document.addEventListener('click', event => {
@@ -245,7 +247,12 @@ document.addEventListener('click', event => {
     if(!motion.matches)container.querySelector('.frames').animate([{opacity:0},{opacity:1}],{duration:280});
   }
   const snapshot = event.target.closest('.snapshot');
-  if (snapshot) showPhoto([...document.querySelectorAll('.frame:not([hidden]) .snapshot')].indexOf(snapshot));
+  const keepsake = event.target.closest('.keepsake');
+  if(snapshot || keepsake){
+    pictures = keepsake ? [...keepsake.closest('[data-keepsakes]').querySelectorAll('img')] :
+      [...document.querySelectorAll('.frame:not([hidden]) .snapshot img')];
+    showPhoto(pictures.indexOf((keepsake || snapshot).querySelector('img')));
+  }
   if (event.target.closest('#viewer .back')) showPhoto(photoNumber-1);
   if (event.target.closest('#viewer .forward')) showPhoto(photoNumber+1);
 });

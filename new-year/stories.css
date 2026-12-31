@@ -164,3 +164,39 @@ nav{gap:clamp(16px,2.1vw,38px);margin-right:2vw}
  .open-letter{padding-bottom:44px}
  .jar{width:fit-content}
 }
+
+/* Снимки, вложенные в открытку и письмо */
+.keepsake{position:relative;display:block;width:100%;min-width:0;cursor:zoom-in;isolation:isolate}
+.keepsake img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 40%;display:block}
+.keepsake:is(:hover,:focus-visible) .zoom{opacity:1}
+.film{display:flex;align-items:center;gap:2%;margin-top:3%}
+.film .keepsake{flex:1;max-width:32%}
+.postcard .film{justify-content:center}
+.postcard .film:has(:nth-child(6)){display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.postcard .film:has(:nth-child(6)) .keepsake{max-width:none}
+.postcard .film .keepsake:only-child{max-width:100%}
+.postcard .film .keepsake:only-child img{aspect-ratio:2.55;object-position:50% 63%}
+.film .keepsake:is(:hover,:focus-visible){transform:translateY(-5px) rotate(0) scale(1.05);z-index:1}
+.inserts{margin:clamp(18px,2.4vw,36px) 0 0;gap:1.55%;width:100%;clear:both}
+.inserts .keepsake{max-width:min(30%,132px);padding:clamp(2px,.32vw,6px);background:#fffaf0;box-shadow:0 2px 6px #633e2738,0 0 0 1px #70462812;transform:rotate(-3deg)}
+.inserts .keepsake:nth-child(even){transform:rotate(3deg)}
+.inserts .keepsake:nth-child(3n){transform:rotate(-1deg)}
+#viewer button[hidden],#viewer .number[hidden]{display:none}
+@media(max-width:600px){
+ .inserts:has(:nth-child(5)){display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ .inserts .keepsake{max-width:100%}
+ .inserts .keepsake:only-child{max-width:45%}
+ .postcard .film .keepsake{min-height:40px}
+}
+.postcard .film:has(:nth-child(7)) .keepsake:first-child{grid-row:span 2;grid-column:span 2}
+.postcard .film:has(:nth-child(7)){grid-template-columns:repeat(5,1fr)}
+.postcard .film:has(:nth-child(7)) .keepsake:first-child img{height:100%}
+.gallery a:nth-child(4) .print img,body[data-page="vanya"] .postcard>.keepsake img{object-position:center 22%}
+.inserts:has(:nth-child(7)){display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:530px}
+.inserts:has(:nth-child(7)) .keepsake{max-width:none}
+@media(min-width:761px){
+ .personal .frames[data-count="4"]{grid-template-columns:repeat(2,minmax(0,440px));justify-content:center}
+}
+@media(min-width:1050px){
+ .personal .frames[data-count="8"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
