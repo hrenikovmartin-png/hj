@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061832">
+  <title>С Новым годом, родные! — Семейная почта</title>
+  <link rel="icon" href="assets/mail.svg">
+  <link rel="preload" href="assets/winter.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stories.css">
+  <script defer src="app.js"></script>
+</head>
+<body data-page="index">
+  <div class="scene" aria-hidden="true"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <header>
+    <a class="brand" href="index.html" data-nav><img alt="" src="assets/mail.svg" width="48" height="42">Семейная почта</a>
+    <nav id="links" aria-label="Поздравления">
+      <a data-nav href="index.html" aria-current="page">Все вместе</a><a href="index.html#letters" data-nav>Письма</a><a href="index.html#album" data-nav>Альбом</a><a href="index.html#game" data-nav>Игра</a><a data-nav href="mama.html">Мама</a><a data-nav href="lida.html">Лида</a><a data-nav href="tanya.html">Таня</a><a data-nav href="arina.html">Арина</a><a data-nav href="vanya.html">Ваня</a>
+    </nav>
+    <button class="music" aria-label="Включить музыку" aria-pressed="false" title="Включить музыку"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="5.8" cy="17.5" rx="3.2" ry="2.6" transform="rotate(-16 6 18)"/><ellipse cx="17.8" cy="15.5" rx="3.2" ry="2.6" transform="rotate(-16 18 16)"/></svg></button>
+    <button class="menu" aria-label="Меню" aria-expanded="false" aria-controls="links"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+  </header>
+  <main tabindex="-1">
+<section class="hero">
+  <div class="greeting">
+    <h1>С Новым годом,<span class="script">родные! <svg class="heart" aria-hidden="true" viewBox="0 0 61 54" fill="none"><path d="M27 48C19 41 0 21 5 12C9 5 20 8 26 22C30 10 42 -2 52 4C66 12 41 35 26 51" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h1>
+    <p>Мама, Лида, Таня, Арина, Ваня! Как же мне повезло, что вы у меня есть. Пусть в новом году мы чаще собираемся вместе и смеёмся до слёз.</p>
+    <button class="primary" data-open="letter"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.6" width="20" height="14.8" rx="2.1"/><path d="m3 6 9 7 9-7"/></svg>Открыть поздравление</button>
+  </div>
+</section>
+<section class="collection" id="cards" aria-labelledby="galleryTitle">
+  <h2 id="galleryTitle"><span class="ornament" aria-hidden="true"><svg aria-hidden="true" class="star" viewBox="0 0 32 40" fill="currentColor"><path d="M16 0C18 15 19 17 32 20C19 22 18 25 16 40C14 25 13 22 0 20C13 17 14 15 16 0Z"/></svg><svg aria-hidden="true" class="star" viewBox="0 0 32 40" fill="currentColor"><path d="M16 0C18 15 19 17 32 20C19 22 18 25 16 40C14 25 13 22 0 20C13 17 14 15 16 0Z"/></svg></span>Открытки для каждого<span class="ornament" aria-hidden="true"><svg aria-hidden="true" class="star" viewBox="0 0 32 40" fill="currentColor"><path d="M16 0C18 15 19 17 32 20C19 22 18 25 16 40C14 25 13 22 0 20C13 17 14 15 16 0Z"/></svg><svg aria-hidden="true" class="star" viewBox="0 0 32 40" fill="currentColor"><path d="M16 0C18 15 19 17 32 20C19 22 18 25 16 40C14 25 13 22 0 20C13 17 14 15 16 0Z"/></svg></span></h2>
+  <div class="gallery"><a href="mama.html" data-nav aria-label="Мама — открыть открытку"><span class="print"><img src="assets/illustration-0.webp" alt="Снегирь на ветке рябины" width="508" height="508"><span class="name">Мама</span></span></a><a href="lida.html" data-nav aria-label="Лида — открыть открытку"><span class="print"><img src="assets/illustration-1.webp" alt="Лисёнок в бирюзовом шарфе на закате" width="508" height="508"><span class="name">Лида</span></span></a><a href="tanya.html" data-nav aria-label="Таня — открыть открытку"><span class="print"><img src="assets/illustration-2.webp" alt="Белый зайчик в красном шарфе" width="508" height="508"><span class="name">Таня</span></span></a><a href="arina.html" data-nav aria-label="Арина — открыть открытку"><span class="print"><img src="assets/illustration-3.webp" alt="Оленёнок в розовом зимнем лесу" width="508" height="508"><span class="name">Арина</span></span></a><a href="vanya.html" data-nav aria-label="Ваня — открыть открытку"><span class="print"><img src="assets/illustration-4.webp" alt="Медвежонок в красной шапке с помпоном" width="508" height="508"><span class="name">Ваня</span></span></a></div>
+</section>
+<section class="letters" id="letters" tabindex="-1" aria-label="Листать письма">
+    <div class="sheets" aria-live="polite"><article class="sheet" >
+      <div class="address">
+        <div class="postmark" aria-hidden="true"><img src="assets/illustration-5.webp" alt="Фонарь на заснеженном заборе у дома" width="508" height="508">
+          <svg viewBox="0 0 170 80" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="42" cy="40" r="37"/><circle cx="42" cy="40" r="30"/>
+            <path d="M42 20v40M24 30l36 20M24 50l36-20M35 24l7 6 7-6M35 56l7-6 7 6M25 38l9-2-2-9M59 42l-9 2 2 9M25 42l9 2-2 9M59 38l-9-2 2-9"/>
+            <path d="M73 20q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 32q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 44q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 56q11 -7 23 0t23 0t23 0t23 0"/>
+          </svg>
+        </div>
+        <span>Кому</span><strong>Всей семье</strong>
+        <span>Доставить</span><strong>Под ёлку</strong>
+      </div>
+      <div class="message"><h3>Пока бьют куранты</h3><p>Хочу сохранить в памяти десять секунд этой ночи. Тот самый момент, когда часы уже пробили двенадцать, а все ещё обнимаются. Кто-то тянется через весь стол, кто-то путается в мишуре, и все говорят одновременно.</p><p>В эти десять секунд у нас обычно нет ни одной удачной фотографии. Давайте в этом году поставим телефон на таймер. Пусть в кадре будут закрытые глаза, смешные лица и чья-то рука на полснимка. Зато мы будем там все.</p><p>За то, чтобы через год мы снова собрались вместе и долго спорили, чья же это была рука!</p><div class="signature">За нас, родные! <svg class="heart" aria-hidden="true" viewBox="0 0 61 54" fill="none"><path d="M27 48C19 41 0 21 5 12C9 5 20 8 26 22C30 10 42 -2 52 4C66 12 41 35 26 51" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </article><article class="sheet" hidden>
+      <div class="address">
+        <div class="postmark" aria-hidden="true"><img src="assets/illustration-0.webp" alt="Снегирь на ветке рябины" width="508" height="508">
+          <svg viewBox="0 0 170 80" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="42" cy="40" r="37"/><circle cx="42" cy="40" r="30"/>
+            <path d="M42 20v40M24 30l36 20M24 50l36-20M35 24l7 6 7-6M35 56l7-6 7 6M25 38l9-2-2-9M59 42l-9 2 2 9M25 42l9 2-2 9M59 38l-9-2 2-9"/>
+            <path d="M73 20q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 32q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 44q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 56q11 -7 23 0t23 0t23 0t23 0"/>
+          </svg>
+        </div>
+        <span>Кому</span><strong>Любимой маме</strong>
+        <span>Доставить</span><strong>Под ёлку</strong>
+      </div>
+      <div class="message"><h3>Мамочка, с Новым годом!</h3><p>Знаешь, какой звук для меня самый домашний? Твой голос в трубке. Иногда достаточно услышать твоё «ну, рассказывай», и день уже становится лучше.</p><p>В этом году я хочу почаще спрашивать, как дела у тебя. Желаю тебе здоровья, долгих завтраков без спешки и побольше дней, когда о тебе заботятся так же нежно, как ты о нас.</p><p>Мам, я хочу, чтобы у нас было время поговорить обо всём, что тебе самой интересно. Что сейчас читаешь, какая песня заела, куда бы поехала на неделю, если бы завтра вдруг освободилась вся неделя. Я хочу знать о тебе ещё столько всего.</p><div class="signature">Крепко тебя обнимаю! <svg class="heart" aria-hidden="true" viewBox="0 0 61 54" fill="none"><path d="M27 48C19 41 0 21 5 12C9 5 20 8 26 22C30 10 42 -2 52 4C66 12 41 35 26 51" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </article><article class="sheet" hidden>
+      <div class="address">
+        <div class="postmark" aria-hidden="true"><img src="assets/illustration-1.webp" alt="Лисёнок в бирюзовом шарфе на закате" width="508" height="508">
+          <svg viewBox="0 0 170 80" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="42" cy="40" r="37"/><circle cx="42" cy="40" r="30"/>
+            <path d="M42 20v40M24 30l36 20M24 50l36-20M35 24l7 6 7-6M35 56l7-6 7 6M25 38l9-2-2-9M59 42l-9 2 2 9M25 42l9 2-2 9M59 38l-9-2 2-9"/>
+            <path d="M73 20q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 32q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 44q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 56q11 -7 23 0t23 0t23 0t23 0"/>
+          </svg>
+        </div>
+        <span>Кому</span><strong>Для Лиды</strong>
+        <span>Доставить</span><strong>Под ёлку</strong>
+      </div>
+      <div class="message"><h3>Лида, с Новым годом!</h3><p>Желаю тебе в новом году хоть раз собрать сумку за полчаса и отправиться туда, куда давно хотелось. А потом прислать мне фотографию со словами «Ты только посмотри, как тут красиво!»</p><p>Пусть для таких приключений всегда находятся время, деньги и отличная компания. А дома пусть ждут тёплые объятия и кто-нибудь, кому захочется рассказать всё до мелочей.</p><p>И ещё желаю тебе хоть раз прислать открытку себе самой. Напиши на ней, чем пахнет улица, что играет в кафе за углом и чему ты сегодня так радуешься. Представляешь, как здорово будет получить её уже дома?</p><div class="signature">Жду твоих историй! <svg class="heart" aria-hidden="true" viewBox="0 0 61 54" fill="none"><path d="M27 48C19 41 0 21 5 12C9 5 20 8 26 22C30 10 42 -2 52 4C66 12 41 35 26 51" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </article><article class="sheet" hidden>
+      <div class="address">
+        <div class="postmark" aria-hidden="true"><img src="assets/illustration-2.webp" alt="Белый зайчик в красном шарфе" width="508" height="508">
+          <svg viewBox="0 0 170 80" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="42" cy="40" r="37"/><circle cx="42" cy="40" r="30"/>
+            <path d="M42 20v40M24 30l36 20M24 50l36-20M35 24l7 6 7-6M35 56l7-6 7 6M25 38l9-2-2-9M59 42l-9 2 2 9M25 42l9 2-2 9M59 38l-9-2 2-9"/>
+            <path d="M73 20q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 32q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 44q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 56q11 -7 23 0t23 0t23 0t23 0"/>
+          </svg>
+        </div>
+        <span>Кому</span><strong>Для Тани</strong>
+        <span>Доставить</span><strong>Под ёлку</strong>
+      </div>
+      <div class="message"><h3>Таня, с Новым годом!</h3><p>Пусть в твоём календаре появится особенный день. Никаких дел, будильников и «надо успеть». Только ты и целый день, который можно провести как угодно. А потом пусть такой день будет каждую неделю!</p><p>Желаю тебе душевного спокойствия, добрых новостей и людей, с которыми можно и хохотать до слёз, и уютно молчать за чашкой чая.</p><p>А ещё мне хочется, чтобы однажды мы встретились на полчасика и совершенно случайно проговорили до темноты. Так бывает, когда чай уже трижды остыл, а разговор только добрался до самого интересного.</p><div class="signature">Чай с меня! <svg class="heart" aria-hidden="true" viewBox="0 0 61 54" fill="none"><path d="M27 48C19 41 0 21 5 12C9 5 20 8 26 22C30 10 42 -2 52 4C66 12 41 35 26 51" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </article><article class="sheet" hidden>
+      <div class="address">
+        <div class="postmark" aria-hidden="true"><img src="assets/illustration-3.webp" alt="Оленёнок в розовом зимнем лесу" width="508" height="508">
+          <svg viewBox="0 0 170 80" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="42" cy="40" r="37"/><circle cx="42" cy="40" r="30"/>
+            <path d="M42 20v40M24 30l36 20M24 50l36-20M35 24l7 6 7-6M35 56l7-6 7 6M25 38l9-2-2-9M59 42l-9 2 2 9M25 42l9 2-2 9M59 38l-9-2 2-9"/>
+            <path d="M73 20q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 32q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 44q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 56q11 -7 23 0t23 0t23 0t23 0"/>
+          </svg>
+        </div>
+        <span>Кому</span><strong>Для Арины</strong>
+        <span>Доставить</span><strong>Под ёлку</strong>
+      </div>
+      <div class="message"><h3>Арина, с Новым годом!</h3><p>Представь, что уже следующий декабрь. Ты листаешь фотографии за год и вдруг улыбаешься. Вот здесь ты впервые попробовала то, на что так долго не решалась. А здесь у тебя уже здорово получается!</p><p>Желаю тебе побольше таких кадров. Пробуй, придумывай, удивляйся себе. А если вдруг засомневаешься, позвони мне. Я напомню, как сильно в тебя верю.</p><p>И обязательно сохрани самую первую попытку. Через год ты посмотришь на неё совсем другими глазами. Мне кажется, в ней всегда есть что-то особенное, ведь в тот день ты ещё не знала, как далеко сможешь зайти.</p><div class="signature">У тебя всё получится! <svg class="heart" aria-hidden="true" viewBox="0 0 61 54" fill="none"><path d="M27 48C19 41 0 21 5 12C9 5 20 8 26 22C30 10 42 -2 52 4C66 12 41 35 26 51" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </article><article class="sheet" hidden>
+      <div class="address">
+        <div class="postmark" aria-hidden="true"><img src="assets/illustration-4.webp" alt="Медвежонок в красной шапке с помпоном" width="508" height="508">
+          <svg viewBox="0 0 170 80" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="42" cy="40" r="37"/><circle cx="42" cy="40" r="30"/>
+            <path d="M42 20v40M24 30l36 20M24 50l36-20M35 24l7 6 7-6M35 56l7-6 7 6M25 38l9-2-2-9M59 42l-9 2 2 9M25 42l9 2-2 9M59 38l-9-2 2-9"/>
+            <path d="M73 20q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 32q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 44q11 -7 23 0t23 0t23 0t23 0"/><path d="M73 56q11 -7 23 0t23 0t23 0t23 0"/>
+          </svg>
+        </div>
+        <span>Кому</span><strong>Для Вани</strong>
+        <span>Доставить</span><strong>Под ёлку</strong>
+      </div>
+      <div class="message"><h3>Ваня, с Новым годом!</h3><p>Желаю тебе в этом году почаще говорить две фразы. Сначала «А что, если попробовать?», а потом, с самой широкой улыбкой, «Смотри, у меня получилось!»</p><p>Пусть найдётся дело, за которым забываешь про время, и друзья, готовые поддержать даже самую необычную затею. И помни, что в твоей команде всегда есть я.</p><p>Мне особенно хочется, чтобы ты умел радоваться и тем попыткам, после которых приходится начинать сначала. Иногда из них получаются самые смешные истории. Такие, которые потом невозможно досказать до конца, потому что уже все смеются.</p><div class="signature">Обнимаю, Ваня! <svg class="heart" aria-hidden="true" viewBox="0 0 61 54" fill="none"><path d="M27 48C19 41 0 21 5 12C9 5 20 8 26 22C30 10 42 -2 52 4C66 12 41 35 26 51" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </article></div>
+    <div class="page-controls">
+      <button data-flip="-1" aria-label="Предыдущее письмо"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+      <span class="sheet-count" aria-live="polite">Письмо 1 из 6</span>
+      <button data-flip="1" aria-label="Следующее письмо"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </section>
+<section class="album" id="album" aria-labelledby="albumTitle" tabindex="-1">
+    <h2 id="albumTitle"><span class="ornament" aria-hidden="true"><svg aria-hidden="true" class="star" viewBox="0 0 32 40" fill="currentColor"><path d="M16 0C18 15 19 17 32 20C19 22 18 25 16 40C14 25 13 22 0 20C13 17 14 15 16 0Z"/></svg><svg aria-hidden="true" class="star" viewBox="0 0 32 40" fill="currentColor"><path d="M16 0C18 15 19 17 32 20C19 22 18 25 16 40C14 25 13 22 0 20C13 17 14 15 16 0Z"/></svg></span>Семейный альбом<span class="ornament" aria-hidden="true"><svg aria-hidden="true" class="star" viewBox="0 0 32 40" fill="currentColor"><path d="M16 0C18 15 19 17 32 20C19 22 18 25 16 40C14 25 13 22 0 20C13 17 14 15 16 0Z"/></svg><svg aria-hidden="true" class="star" viewBox="0 0 32 40" fill="currentColor"><path d="M16 0C18 15 19 17 32 20C19 22 18 25 16 40C14 25 13 22 0 20C13 17 14 15 16 0Z"/></svg></span></h2>
+    <p class="album-intro">У этой зимы есть шесть маленьких историй. Представляю, как мы однажды будем листать их вместе.</p>
+    <div class="frames"><figure class="frame"><button class="snapshot" aria-label="Увеличить — Первый снеговик" aria-haspopup="dialog">
+      <img src="assets/album/1.webp" alt="Первый снеговик" width="504" height="333" decoding="async">
+      <span class="zoom" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></span>
+    </button>
+    <figcaption><h3>Первый снеговик</h3><p>Самый серьёзный вопрос во дворе — кто отдаст снеговику свой шарф? Предлагаю один раз связать ему собственный.</p></figcaption></figure><figure class="frame"><button class="snapshot" aria-label="Увеличить — Вечер у ёлки" aria-haspopup="dialog">
+      <img src="assets/album/2.webp" alt="Вечер у ёлки" width="504" height="333" decoding="async">
+      <span class="zoom" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></span>
+    </button>
+    <figcaption><h3>Вечер у ёлки</h3><p>Когда загорается гирлянда, хочется выключить верхний свет и хотя бы минутку посидеть всем вместе на полу у ёлки.</p></figcaption></figure><figure class="frame"><button class="snapshot" aria-label="Увеличить — На коньках по первому льду" aria-haspopup="dialog">
+      <img src="assets/album/3.webp" alt="На коньках по первому льду" width="504" height="333" decoding="async">
+      <span class="zoom" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></span>
+    </button>
+    <figcaption><h3>На коньках по первому льду</h3><p>На катке у нас будет одно правило. Кто увереннее всех стоит на льду, тот первым берёт за руку новичка.</p></figcaption></figure><figure class="frame"><button class="snapshot" aria-label="Увеличить — Какао с зефирками и мандарины" aria-haspopup="dialog">
+      <img src="assets/album/4.webp" alt="Какао с зефирками и мандарины" width="504" height="333" decoding="async">
+      <span class="zoom" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></span>
+    </button>
+    <figcaption><h3>Какао с зефирками и мандарины</h3><p>Давайте оставим по дольке мандарина тому, кто возится на кухне. И сходим за ним, пока не остыло какао.</p></figcaption></figure><figure class="frame"><button class="snapshot" aria-label="Увеличить — Прогулка по праздничному городу" aria-haspopup="dialog">
+      <img src="assets/album/5.webp" alt="Прогулка по праздничному городу" width="504" height="333" decoding="async">
+      <span class="zoom" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></span>
+    </button>
+    <figcaption><h3>Прогулка по праздничному городу</h3><p>На обратном пути свернём на самую длинную улицу. Вдруг именно там висит самая красивая гирлянда в городе?</p></figcaption></figure><figure class="frame"><button class="snapshot" aria-label="Увеличить — Салют в полночь" aria-haspopup="dialog">
+      <img src="assets/album/6.webp" alt="Салют в полночь" width="504" height="333" decoding="async">
+      <span class="zoom" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></span>
+    </button>
+    <figcaption><h3>Салют в полночь</h3><p>Под первый залп все смотрят в небо. А я хочу хоть раз обернуться и запомнить, как огни отражаются в ваших глазах.</p></figcaption></figure></div>
+    <dialog id="viewer" aria-label="Семейный альбом">
+      <button class="close" aria-label="Закрыть альбом"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+      <figure><div class="photo"></div>
+        <figcaption aria-live="polite" aria-atomic="true">
+          <span class="caption"></span><span class="number"></span>
+        </figcaption>
+      </figure>
+      <button class="back" aria-label="Предыдущий снимок"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+      <button class="forward" aria-label="Следующий снимок"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    </dialog>
+  </section>
+<section class="game" id="game" tabindex="-1" aria-labelledby="gameTitle">
+    <div class="jar"><img src="assets/decor/jar.webp" width="800" height="800" alt="Банка с бумажными записками и мандаринами"></div>
+    <div class="play">
+      <h2 id="gameTitle">Банка с записками</h2>
+      <p>Передавайте телефон по кругу. Каждый вытягивает записку и читает её вслух. Начинает тот, кто последним чистил мандарин.</p>
+      <div class="drawn" aria-live="polite" aria-atomic="true"></div>
+      <button class="primary draw"><svg aria-hidden="true" class="star" viewBox="0 0 32 40" fill="currentColor"><path d="M16 0C18 15 19 17 32 20C19 22 18 25 16 40C14 25 13 22 0 20C13 17 14 15 16 0Z"/></svg><span>Вытянуть записку</span></button>
+      <template><p>Назови три слова, по которым мы узнаем один из наших семейных праздников. Остальные пусть угадают, о каком дне речь.</p><p>Выбери человека за столом и скажи, за какую маленькую вещь тебе давно хотелось его поблагодарить.</p><p>Придумай название фильма про нашу семью. Кто из нас сыграет главную роль, а кто будет отвечать за спецэффекты?</p><p>Изобрази без слов человека, который тихонько пробирается к ёлке за подарком. У остальных три попытки угадать, что происходит.</p><p>Какое блюдо со стола ты отправишь в посылке самому себе в июль? Объясни свой выбор как шеф-повар.</p><p>Покажи самый смешной кадр этого года, которым хочется поделиться. Расскажи, что осталось за кадром.</p><p>У нас есть свободное воскресенье и один общий термос. Куда мы отправимся и что нальём в термос?</p><p>Передай соседу справа воображаемый подарок. Покажи руками, какой он формы и сколько весит. Получится угадать?</p><p>Вспомни запах, который мгновенно возвращает тебя в детство. Где ты оказываешься и кто там рядом?</p><p>Произнеси тост, в котором встретятся слова «носки», «ракета» и «счастье». Если застрянешь, передай слово соседу.</p><p>Предложи новую семейную традицию, которую можно начать прямо сейчас. Кто за, поднимите мандарин!</p><p>Собери всех для одной фотографии. Пусть каждый покажет лицом, как он проснётся первого января.</p></template>
+    </div>
+  </section>
+<section class="wishes" aria-label="Новогоднее желание">
+  <button class="wish-button" data-open="wish"><svg aria-hidden="true" class="star" viewBox="0 0 32 40" fill="currentColor"><path d="M16 0C18 15 19 17 32 20C19 22 18 25 16 40C14 25 13 22 0 20C13 17 14 15 16 0Z"/></svg>Загадать желание<svg aria-hidden="true" class="star" viewBox="0 0 32 40" fill="currentColor"><path d="M16 0C18 15 19 17 32 20C19 22 18 25 16 40C14 25 13 22 0 20C13 17 14 15 16 0Z"/></svg></button>
+</section>
+<dialog id="letter" aria-labelledby="familyTitle">
+  <article class="paper">
+    <button class="close" aria-label="Закрыть"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+    <div class="stamp"><img src="assets/illustration-5.webp" alt="Фонарь на заснеженном заборе у дома" width="508" height="508"></div>
+    <h2 id="familyTitle">Родные мои!</h2><p>В полночь, когда все вокруг будут загадывать желания, я загадаю одно на всех. Пусть в этом году мы почаще оказываемся за одним столом.</p><p>Хочу, чтобы мы ещё долго сидели на кухне, делили последний мандарин и в сотый раз смеялись над историей, которую каждый из нас рассказывает по-своему.</p><p>Пусть у каждого сбудется то, о чём пока страшно сказать вслух. А я всегда буду рядом, чтобы за вас порадоваться. С Новым годом!</p><div class="signature">Очень вас люблю! <svg class="heart" aria-hidden="true" viewBox="0 0 61 54" fill="none"><path d="M27 48C19 41 0 21 5 12C9 5 20 8 26 22C30 10 42 -2 52 4C66 12 41 35 26 51" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </article>
+</dialog>
+<dialog id="wish" aria-labelledby="wishTitle">
+  <button class="close" aria-label="Закрыть"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+  <h2 id="wishTitle">Загадайте желание</h2>
+  <p>Загадайте что-нибудь про себя и коснитесь звезды.</p>
+  <button class="magic" aria-label="Отправить желание к звёздам"><svg aria-hidden="true" class="star" viewBox="0 0 32 40" fill="currentColor"><path d="M16 0C18 15 19 17 32 20C19 22 18 25 16 40C14 25 13 22 0 20C13 17 14 15 16 0Z"/></svg></button>
+</dialog></main>
+  <audio loop preload="none" src="assets/waltz.mp3"></audio>
+  <span class="status" role="status"></span>
+</body>
+</html>

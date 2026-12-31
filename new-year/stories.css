@@ -1,0 +1,109 @@
+/* A stack of New Year's letters */
+.letters,.game{position:relative;z-index:2;width:min(81%,1230px);margin:clamp(62px,6.6vw,112px) auto 0}
+.letters{scroll-margin-top:28px}
+.sheets{position:relative;isolation:isolate}
+.sheets:before,.sheets:after,.sheet,.drawn:not(:empty){
+  background:#fff6e3 url(assets/grain.svg);
+  box-shadow:inset 0 0 26px #a874301a,0 6px 20px #0003;border-radius:4px;
+}
+.sheets:before,.sheets:after{content:'';position:absolute;inset:1% 0 -1%;z-index:-1;background-color:#f1dfbf;transform:rotate(1.3deg)}
+.sheets:after{transform:rotate(-1deg);background-color:#f8ecd5}
+.sheet:not([hidden]){display:grid;grid-template-columns:31% 1fr;padding:clamp(36px,3.8vw,64px) 0;color:#122945}
+.message{padding:0 7%;font-size:clamp(16px,1.22vw,19px);line-height:1.75}
+.message h3{margin:0 0 .45em;font:600 clamp(35px,3.3vw,54px)/1.07 var(--serif);letter-spacing:-.03em}
+.message p+p{margin-top:.85em}
+.message .signature{color:#943b2e;font-size:clamp(34px,2.7vw,46px);margin-top:.8em}
+.address{padding:0 13%;border-right:1px solid #ae824a66;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.postmark{width:93%;margin:0 auto 15%;position:relative}
+.postmark img{margin-left:auto;transform:rotate(7deg);background:#d6b787;aspect-ratio:1;object-fit:cover;padding:5px;border:4px dotted #fff6e3;width:58%}
+.postmark svg{color:#153551ba;width:88%;position:absolute;bottom:2%;left:-3%;transform:rotate(-14deg)}
+.address span,.drawn span{color:#825126;font-size:12px;text-transform:uppercase;letter-spacing:.15em}
+.address strong{color:#2c4360;font:400 clamp(29px,2.6vw,45px)/1.3 var(--script);width:100%;margin:9px 0 25px;border-bottom:1px solid #b894676b;text-align:center;white-space:nowrap}
+.page-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:40px}
+.page-controls button{border:1px solid #ffdc918c;color:var(--gold);border-radius:50%;width:44px;height:44px}
+.page-controls button:first-child svg{transform:rotate(180deg)}
+.page-controls button:hover{background:var(--gold);color:var(--night)}
+.sheet-count{font-size:15px;min-width:105px;text-align:center}
+.album-intro{font-size:clamp(16px,1.25vw,20px);color:#e2ebf7;text-align:center;max-width:620px;margin:20px auto 0;text-wrap:balance}
+.album{margin-top:clamp(55px,6.4vw,112px)}
+.frame{margin:0}
+.frame .snapshot{width:100%}
+.frame h3{font:600 clamp(25px,2vw,34px)/1.12 var(--serif);margin:23px 0 11px;color:var(--gold);text-wrap:balance}
+.frame p{font-size:clamp(15px,1.14vw,19px);line-height:1.75;color:#edf2fc}
+.frame figcaption{padding:0 2%}
+.frames{row-gap:clamp(38px,3.6vw,65px)}
+.personal .album,.personal .game{text-shadow:0 2px 6px #00132b}
+.personal .game,.game{grid-column:1/-1;display:grid;grid-template-columns:36% minmax(0,1fr);gap:8%;align-items:center}
+.personal .game{width:94%}
+.game{padding:clamp(42px,4vw,70px) 3% 36px;border-block:1px solid #e8cc9747}
+.personal .game{padding-inline:0;padding-bottom:0;border-bottom:none}
+.play h2{font-size:clamp(40px,3.9vw,66px);margin-bottom:20px;letter-spacing:-.025em}
+.play>p{font-size:clamp(16px,1.33vw,20px);max-width:590px;line-height:1.7;color:#e4edf9}
+.play .primary{min-width:230px;margin-top:24px}
+.draw .star{width:16px;height:24px}
+.jar{position:relative;max-width:380px;justify-self:center}
+.jar:before{content:'';position:absolute;inset:-15%;background:radial-gradient(closest-side,#efaf513d,transparent);z-index:-1}
+.jar img{filter:drop-shadow(0 10px 24px #0005)}
+.drawn:not(:empty){margin-top:24px;padding:20px 26px 24px;color:#152742;text-shadow:none}
+.drawn p{font:600 clamp(23px,1.8vw,30px)/1.23 var(--serif);margin-top:.3em}
+.draw{scroll-margin-bottom:26px}
+body:not([data-page=index]) .scene{position:absolute;height:min(70vw,1000px);min-height:780px}
+@media(min-width:761px) and (max-width:1050px){
+  .letters,.game{width:90%}
+  .address{padding:0 9%}
+  .address strong{font-size:26px}
+  .message{padding-inline:6%}
+  .frame h3{font-size:23px}
+}
+@media(max-width:760px){
+  body:not([data-page=index]) .scene{height:720px;min-height:0}
+  .letters,.game,.personal .game{width:min(86%,550px)}
+  .letters{margin-top:46px}
+  .sheet:not([hidden]){display:block;padding:24px clamp(18px,5vw,36px) 30px}
+  .address{border:0;border-bottom:1px solid #b894676b;display:grid;grid-template-columns:minmax(0,1fr) 33%;grid-template-rows:auto auto;align-content:center;padding:0 0 16px;margin-bottom:20px}
+  .postmark{grid-row:1/3;grid-column:2;width:100%;margin:auto}
+  .address span{font-size:10px;align-self:end}
+  .address strong{margin:4px 0 0;border:none;text-align:left;font-size:clamp(24px,6.75vw,36px)}
+  .address :nth-child(n+4){display:none}
+  .message{padding:0;font-size:15px;line-height:1.65}
+  .message h3{font-size:clamp(29px,7vw,39px)}
+  .message .signature{font-size:clamp(25px,6.8vw,34px)}
+  .page-controls{margin-top:28px}
+  .frames,.personal .frames{max-width:510px;margin-inline:auto;grid-template-columns:1fr;gap:34px}
+  .album-intro{margin-top:17px}
+  .frame figcaption{padding:0}
+  .frame h3{font-size:28px;margin:20px 0 9px}
+  .frame p{font-size:16px}
+  .game,.personal .game{display:flex;flex-direction:column;gap:24px;text-align:center;margin-top:54px;padding-inline:0}
+  .personal .game{width:100%}
+  .jar{width:62%;max-width:245px}
+  .play h2{font-size:clamp(35px,9vw,46px);margin-bottom:14px;text-wrap:balance}
+  .play>p{text-wrap:pretty}
+  .play .primary{min-width:205px}
+}
+.letters,.game{outline:none}
+.game{scroll-margin-top:26px}
+nav{gap:clamp(16px,2.1vw,38px);margin-right:2vw}
+.greeting p{max-width:24.6em;text-wrap:balance}
+@media(min-width:761px){
+  :root{--hero:clamp(560px,45.8vw,920px)}
+  nav a:nth-child(5):before{content:'';position:absolute;left:calc(-1.05vw - 1px);width:1px;height:1.1em;background:#ffe5a355}
+}
+@media(min-width:761px) and (max-width:1080px){
+  nav{margin-right:0;gap:1.45vw}
+  nav a{font-size:clamp(13px,1.43vw,15px)}
+  nav a:nth-child(5):before{display:none}
+}
+@media(min-width:761px) and (max-width:930px){
+  :root{--hero:518px}
+  .greeting p{width:39vw}
+  header{width:94%}
+  nav{gap:1vw}
+  .brand{font-size:19px;gap:4px}
+  .brand img{width:29px}
+}
+@media(max-width:760px){
+  nav{gap:0;max-height:calc(100dvh - 92px);overflow-y:auto;margin:0}
+  .greeting p{max-width:min(100%,26em);text-wrap:balance}
+}
+.draw:is(:hover,:active){transform:none}
