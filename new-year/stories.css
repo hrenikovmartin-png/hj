@@ -107,3 +107,10 @@ nav{gap:clamp(16px,2.1vw,38px);margin-right:2vw}
   .greeting p{max-width:min(100%,26em);text-wrap:balance}
 }
 .draw:is(:hover,:active){transform:none}
+.chapters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:27px auto 0}
+.chapters button{padding:10px 18px;font:inherit;font-size:15px;line-height:1.55;border:1px solid #f4cd8259;border-radius:26px;background:#10244191;color:var(--ivory)}
+.chapters button[aria-pressed=true]{background:var(--gold);color:#152742}
+.chapters button:hover{border-color:var(--gold)}
+.frame.memory .snapshot img{aspect-ratio:1;object-position:center 42%}
+.frame[hidden]{display:none}
+@media(max-width:600px){.chapters button{font-size:14px;padding:8px 11px}.chapters{gap:6px;margin-top:18px}}

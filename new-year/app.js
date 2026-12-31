@@ -1,3 +1,49 @@
+let familyPages=null;
+const keyParam=new URLSearchParams(location.hash.slice(1)).get('k');
+window.addEventListener('hashchange',()=>{if(new URLSearchParams(location.hash.slice(1)).get('k')!==keyParam)location.reload()});
+function withFamilyKey(url){
+ if(!familyPages)return url;
+ const target=url.hash.slice(1);
+ if(!target.startsWith('k=')) url.hash='k='+keyParam+(target?'&to='+target:'');
+ return url;
+}
+function familyNav(){
+ if(!familyPages)return;
+ document.querySelectorAll('a[data-nav]').forEach(a=>a.href=withFamilyKey(new URL(a.href)));
+}
+async function loadFamily(){
+ if(!keyParam)return;
+ const info=document.querySelector('.status');
+ info.textContent='Открываем семейный альбом…';
+ try{
+  if(!/^[a-f0-9]{64}$/.test(keyParam))throw Error();
+  const raw=Uint8Array.from(keyParam.match(/../g),part=>parseInt(part,16));
+  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const response=await fetch('winter.bin');
+  if(!response.ok)throw Error();
+  const pack=new Uint8Array(await response.arrayBuffer());
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:pack.slice(0,12)},key,pack.subarray(12));
+  const offset=new DataView(plain).getUint32(0)+4;
+  const {pages,files}=JSON.parse(new TextDecoder().decode(new Uint8Array(plain,4,offset-4)));
+  for(const [path,start,size] of files){
+   const image=URL.createObjectURL(new Blob([new Uint8Array(plain,offset+start,size)],{type:'image/jpeg'}));
+   for(const name in pages)pages[name]=pages[name].replaceAll(path,image);
+  }
+  familyPages=pages;
+  const doc=new DOMParser().parseFromString(pages[document.body.dataset.page+'.html'],'text/html');
+  document.querySelector('main').replaceWith(doc.querySelector('main'));
+  familyNav();
+  const target=new URLSearchParams(location.hash.slice(1)).get('to');
+  if(target)document.getElementById(target)?.scrollIntoView();
+  info.textContent='';
+ }catch{
+  info.textContent='Не удалось открыть фото. Проверьте полную ссылку и обновите страницу.';
+  setTimeout(()=>info.textContent='',9000);
+ }
+}
+
+(async function start(){
+await loadFamily();
 const $ = selector => document.querySelector(selector);
 const menu = $('.menu');
 const nav = $('nav');
@@ -48,23 +94,30 @@ async function go(url, push) {
       (url.pathname.endsWith('/') && document.body.dataset.page==='index');
     let page;
     if (!samePage) {
+      if(familyPages){
+      const path=url.pathname.split('/').pop()||'index.html';
+      page=new DOMParser().parseFromString(familyPages[path], 'text/html');
+      }else{
       const response = await fetch(url, {signal:navigation.signal});
       if (!response.ok) throw new Error('Missing page');
       page = new DOMParser().parseFromString(await response.text(), 'text/html');
+      }
       if (!page.querySelector('main')) throw new Error('Invalid page');
     }
     if (push) {
       history.replaceState({ y: window.scrollY }, '', location.href);
-      history.pushState(null, '', url);
+      history.pushState(null, '', withFamilyKey(new URL(url)));
     }
     if (page) {
       $('main').replaceWith(page.querySelector('main'));
       nav.innerHTML = page.querySelector('nav').innerHTML;
       document.body.dataset.page = page.body.dataset.page;
+      familyNav();
       document.title = page.title;
       $('main').focus({preventScroll:true});
       if (!motion.matches) $('main').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
     }
+    if(familyPages&&url.hash.startsWith('#k='))url.hash=new URLSearchParams(url.hash.slice(1)).get('to')||'';
     if (!push && history.state?.y != null) window.scrollTo(0, history.state.y);
     else if (['#cards','#album','#letters','#game'].includes(url.hash) && $(url.hash)) {
       $(url.hash).scrollIntoView();
@@ -172,18 +225,27 @@ resize();
 // Use the same images in the album and enlarged view. Respect the original aspect ratio.
 let photoNumber = 0;
 function showPhoto(index) {
-  const pictures = document.querySelectorAll('.snapshot img');
+  const pictures = document.querySelectorAll('.frame:not([hidden]) .snapshot img');
   const viewer = $('#viewer');
   photoNumber = (index + pictures.length) % pictures.length;
   const image = pictures[photoNumber];
-  viewer.querySelector('.photo').replaceChildren(image.cloneNode());
+  const big=image.cloneNode(); big.loading='eager'; viewer.querySelector('.photo').replaceChildren(big);
   viewer.querySelector('.caption').textContent = image.alt;
   viewer.querySelector('.number').textContent = (photoNumber+1)+' / '+pictures.length;
   if (!viewer.open) viewer.showModal();
 }
 document.addEventListener('click', event => {
+  const group=event.target.closest('button[data-group]');
+  if(group){
+    const container=group.closest('.album'), section=group.dataset.group;
+    container.querySelectorAll('[data-group]').forEach(button=>button.setAttribute('aria-pressed',String(button===group)));
+    container.querySelectorAll('[data-chapter]').forEach(frame=>frame.hidden=frame.dataset.chapter!==section);
+    const intro=container.querySelector('.album-intro');
+    intro.textContent=section==='0'?intro.dataset.photo:intro.dataset.intro;
+    if(!motion.matches)container.querySelector('.frames').animate([{opacity:0},{opacity:1}],{duration:280});
+  }
   const snapshot = event.target.closest('.snapshot');
-  if (snapshot) showPhoto([...document.querySelectorAll('.snapshot')].indexOf(snapshot));
+  if (snapshot) showPhoto([...document.querySelectorAll('.frame:not([hidden]) .snapshot')].indexOf(snapshot));
   if (event.target.closest('#viewer .back')) showPhoto(photoNumber-1);
   if (event.target.closest('#viewer .forward')) showPhoto(photoNumber+1);
 });
@@ -243,3 +305,5 @@ document.addEventListener('click', event => {
     if (draw.getBoundingClientRect().bottom > innerHeight) draw.scrollIntoView({block:'nearest'});
   }
 });
+
+})();
