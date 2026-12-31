@@ -19,7 +19,7 @@ async function loadFamily(){
   if(!/^[a-f0-9]{64}$/.test(keyParam))throw Error();
   const raw=Uint8Array.from(keyParam.match(/../g),part=>parseInt(part,16));
   const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-  const response=await fetch('winter.bin?v=3');
+  const response=await fetch('winter.bin?v=4');
   if(!response.ok)throw Error();
   const pack=new Uint8Array(await response.arrayBuffer());
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:pack.slice(0,12)},key,pack.subarray(12));
@@ -299,7 +299,7 @@ document.addEventListener('click', event => {
     result.replaceChildren(counter,note.cloneNode(true));
     draw.querySelector('span').textContent = remaining.length===1 ? 'Начать заново' : 'Вытянуть ещё';
     if (!motion.matches) {
-      game.querySelector('.jar img').animate({transform:['rotate(0)','rotate(-5deg)','rotate(5deg)','rotate(0)']},360);
+      game.querySelector('.jar').animate({transform:['rotate(0)','rotate(-5deg)','rotate(5deg)','rotate(0)']},360);
       result.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:320});
     }
     if (draw.getBoundingClientRect().bottom > innerHeight) draw.scrollIntoView({block:'nearest'});
