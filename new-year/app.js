@@ -1,3 +1,22 @@
+// This standalone card has its own photo link. Never pass along the album key.
+function addTanyaCard(){
+ const gallery=document.querySelector('#cards .gallery');
+ if(!gallery || gallery.querySelector('a[href="tanya.html"]'))return;
+ const card=document.createElement('a');
+ card.href='tanya.html';
+ card.target='_blank';
+ card.rel='noopener noreferrer';
+ card.setAttribute('aria-label','Таня — открыть открытку в новой вкладке');
+ card.innerHTML='<span class="print"><span class="initial" aria-hidden="true">Т</span><span class="name">Таня</span></span>';
+ gallery.append(card);
+ gallery.classList.add('with-tanya');
+}
+const tanyaStyle=document.createElement('style');
+tanyaStyle.textContent=`
+@media(min-width:761px){.gallery.with-tanya{grid-template-columns:repeat(5,minmax(0,1fr));gap:2.2vw;width:min(88%,1480px)}}
+@media(max-width:760px){.gallery.with-tanya>a:last-child{grid-column:1/-1;width:calc(50% - 3vw);justify-self:center}}
+`;
+document.head.append(tanyaStyle);
 let familyPages=null;
 const keyParam=new URLSearchParams(location.hash.slice(1)).get('k');
 window.addEventListener('hashchange',()=>{if(new URLSearchParams(location.hash.slice(1)).get('k')!==keyParam)location.reload()});
@@ -44,6 +63,7 @@ async function loadFamily(){
 
 (async function start(){
 await loadFamily();
+addTanyaCard();
 const $ = selector => document.querySelector(selector);
 const menu = $('.menu');
 const nav = $('nav');
@@ -113,6 +133,7 @@ async function go(url, push) {
       nav.innerHTML = page.querySelector('nav').innerHTML;
       document.body.dataset.page = page.body.dataset.page;
       familyNav();
+      addTanyaCard();
       document.title = page.title;
       $('main').focus({preventScroll:true});
       if (!motion.matches) $('main').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
